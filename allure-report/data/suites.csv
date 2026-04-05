@@ -1,0 +1,7 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","26065","Edit Emp","chromium","2026-04-05","passed","2026-04-05","","DeleteEmp.spec.ts","",""
+"","9825","Add Emp","chromium","2026-04-04","failed","2026-04-04","","EditEmp.spec.ts","",""
+"","6014","TC001Testing","chromium","2026-04-05","passed","2026-04-05","","LoginLogout.spec.ts","",""
+"","4961","allure Report","chromium","2026-04-05","passed","2026-04-05","","AllureReport.spec.ts","",""
+"","6318","Add Emp","chromium","2026-04-05","passed","2026-04-05","","AddEmp.spec.ts","",""
+"","13407","Edit Emp","chromium","2026-04-05","passed","2026-04-05","","EditEmp.spec.ts","",""

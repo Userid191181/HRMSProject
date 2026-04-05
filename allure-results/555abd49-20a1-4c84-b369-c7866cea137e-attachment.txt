@@ -1,0 +1,7 @@
+Application is opened
+Application is logged in
+Employee ID is 5199
+New Employee added
+Employee ID is 5200
+Delete msg is  -----Successfully Deleted------
+New Employee deleted successfully

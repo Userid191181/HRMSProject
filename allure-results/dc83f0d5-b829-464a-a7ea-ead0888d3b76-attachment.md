@@ -1,0 +1,1124 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: EditEmp.spec.ts >> Add Emp
+- Location: tests\EditEmp.spec.ts:4:5
+
+# Error details
+
+```
+Error: locator.click: Error: strict mode violation: locator('//tr[@class=\'odd\']//a[@target=\'_self\']') resolved to 25 elements:
+    1) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=5101&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆chandana  arava</a> aka getByRole('link', { name: 'chandana arava' })
+    2) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3388&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆sureshit  Academy</a> aka getByRole('link', { name: 'sureshit Academy' }).first()
+    3) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3390&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆sureshit  Academy</a> aka getByRole('link', { name: 'sureshit Academy' }).nth(2)
+    4) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3392&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆sureshit  academy</a> aka getByRole('link', { name: 'sureshit academy' }).nth(4)
+    5) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3397&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆lokesh  Humane</a> aka getByRole('link', { name: 'lokesh Humane' }).nth(1)
+    6) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3399&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆sureshit  sureshit</a> aka getByRole('link', { name: 'sureshit sureshit' }).first()
+    7) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3401&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆academy  sureshit</a> aka getByRole('link', { name: 'academy sureshit' }).first()
+    8) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3403&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆selenium  sureshit</a> aka getByRole('link', { name: 'selenium sureshit' }).first()
+    9) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3405&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆ji lk hii</a> aka getByRole('link', { name: 'ji lk hii' }).first()
+    10) <a target="_self" href="./CentralController.php?menu_no_top=hr&id=3407&capturemode=updatemode&reqcode=EMP&currentPage=1">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆sureshit  sureshit</a> aka getByRole('link', { name: 'sureshit sureshit' }).nth(1)
+    ...
+
+Call log:
+  - waiting for locator('//iframe[@id=\'rightMenu\']').contentFrame().locator('//tr[@class=\'odd\']//a[@target=\'_self\']')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - list [ref=e5]:
+    - listitem [ref=e6]: Welcome sureshit
+    - listitem [ref=e7]:
+      - link "Change Password" [ref=e8] [cursor=pointer]:
+        - /url: ./lib/controllers/CentralController.php?mtcode=CPW&capturemode=updatemode&id=USR007
+    - listitem [ref=e9]:
+      - link "Logout" [ref=e10] [cursor=pointer]:
+        - /url: ./index.php?ACT=logout
+  - generic [ref=e11]:
+    - list:
+      - listitem [ref=e12] [cursor=pointer]:
+        - link "Admin" [ref=e13]:
+          - /url: ./index.php?menu_no_top=eim
+          - generic [ref=e14]: Admin
+        - list [ref=e15]:
+          - listitem [ref=e16]:
+            - link "Company Info" [ref=e17]:
+              - /url: "#"
+              - generic [ref=e18]: Company Info
+            - list [ref=e19]:
+              - listitem [ref=e20]:
+                - link "General" [ref=e21]:
+                  - /url: index.php?uniqcode=GEN&menu_no_top=eim
+                  - generic [ref=e22]: General
+              - listitem [ref=e23]:
+                - link "Locations" [ref=e24]:
+                  - /url: index.php?uniqcode=LOC&menu_no_top=eim
+                  - generic [ref=e25]: Locations
+              - listitem [ref=e26]:
+                - link "Company Structure" [ref=e27]:
+                  - /url: index.php?uniqcode=CST&menu_no_top=eim
+                  - generic [ref=e28]: Company Structure
+              - listitem [ref=e29]:
+                - link "Company Property" [ref=e30]:
+                  - /url: index.php?uniqcode=TCP&menu_no_top=eim&pageNo=1
+                  - generic [ref=e31]: Company Property
+          - listitem [ref=e32]:
+            - link "Job" [ref=e33]:
+              - /url: "#"
+              - generic [ref=e34]: Job
+            - list [ref=e35]:
+              - listitem [ref=e36]:
+                - link "Job Titles" [ref=e37]:
+                  - /url: index.php?uniqcode=JOB&menu_no_top=eim
+                  - generic [ref=e38]: Job Titles
+              - listitem [ref=e39]:
+                - link "Job Specifications" [ref=e40]:
+                  - /url: index.php?uniqcode=SPC&menu_no_top=eim
+                  - generic [ref=e41]: Job Specifications
+              - listitem [ref=e42]:
+                - link "Pay Grades" [ref=e43]:
+                  - /url: index.php?uniqcode=SGR&menu_no_top=eim
+                  - generic [ref=e44]: Pay Grades
+              - listitem [ref=e45]:
+                - link "Employment Status" [ref=e46]:
+                  - /url: index.php?uniqcode=EST&menu_no_top=eim
+                  - generic [ref=e47]: Employment Status
+              - listitem [ref=e48]:
+                - link "EEO Job Categories" [ref=e49]:
+                  - /url: index.php?uniqcode=EEC&menu_no_top=eim
+                  - generic [ref=e50]: EEO Job Categories
+          - listitem [ref=e51]:
+            - link "Qualification" [ref=e52]:
+              - /url: "#"
+              - generic [ref=e53]: Qualification
+            - list [ref=e54]:
+              - listitem [ref=e55]:
+                - link "Education" [ref=e56]:
+                  - /url: index.php?uniqcode=EDU&menu_no_top=eim
+                  - generic [ref=e57]: Education
+              - listitem [ref=e58]:
+                - link "Licenses" [ref=e59]:
+                  - /url: index.php?uniqcode=LIC&menu_no_top=eim
+                  - generic [ref=e60]: Licenses
+          - listitem [ref=e61]:
+            - link "Skills" [ref=e62]:
+              - /url: "#"
+              - generic [ref=e63]: Skills
+            - list [ref=e64]:
+              - listitem [ref=e65]:
+                - link "Skills" [ref=e66]:
+                  - /url: index.php?uniqcode=SKI&menu_no_top=eim
+                  - generic [ref=e67]: Skills
+              - listitem [ref=e68]:
+                - link "Languages" [ref=e69]:
+                  - /url: index.php?uniqcode=LAN&menu_no_top=eim
+                  - generic [ref=e70]: Languages
+          - listitem [ref=e71]:
+            - link "Memberships" [ref=e72]:
+              - /url: "#"
+              - generic [ref=e73]: Memberships
+            - list [ref=e74]:
+              - listitem [ref=e75]:
+                - link "Membership Types" [ref=e76]:
+                  - /url: index.php?uniqcode=MEM&menu_no_top=eim
+                  - generic [ref=e77]: Membership Types
+              - listitem [ref=e78]:
+                - link "Memberships" [ref=e79]:
+                  - /url: index.php?uniqcode=MME&menu_no_top=eim
+                  - generic [ref=e80]: Memberships
+          - listitem [ref=e81]:
+            - link "Nationality & Race" [ref=e82]:
+              - /url: "#"
+              - generic [ref=e83]: Nationality & Race
+            - list [ref=e84]:
+              - listitem [ref=e85]:
+                - link "Nationality" [ref=e86]:
+                  - /url: index.php?uniqcode=NAT&menu_no_top=eim
+                  - generic [ref=e87]: Nationality
+              - listitem [ref=e88]:
+                - link "Ethnic Races" [ref=e89]:
+                  - /url: index.php?uniqcode=ETH&menu_no_top=eim
+                  - generic [ref=e90]: Ethnic Races
+          - listitem [ref=e91]:
+            - link "Users" [ref=e92]:
+              - /url: "#"
+              - generic [ref=e93]: Users
+            - list [ref=e94]:
+              - listitem [ref=e95]:
+                - link "HR Admin Users" [ref=e96]:
+                  - /url: index.php?uniqcode=USR&menu_no_top=eim&isAdmin=Yes
+                  - generic [ref=e97]: HR Admin Users
+              - listitem [ref=e98]:
+                - link "ESS Users" [ref=e99]:
+                  - /url: index.php?uniqcode=USR&menu_no_top=eim&isAdmin=No
+                  - generic [ref=e100]: ESS Users
+              - listitem [ref=e101]:
+                - link "Admin User Groups" [ref=e102]:
+                  - /url: index.php?uniqcode=USG&menu_no_top=eim
+                  - generic [ref=e103]: Admin User Groups
+          - listitem [ref=e104]:
+            - link "Email Notifications" [ref=e105]:
+              - /url: "#"
+              - generic [ref=e106]: Email Notifications
+            - list [ref=e107]:
+              - listitem [ref=e108]:
+                - link "Configuration" [ref=e109]:
+                  - /url: index.php?uniqcode=EMX&menu_no_top=eim
+                  - generic [ref=e110]: Configuration
+              - listitem [ref=e111]:
+                - link "Subscribe" [ref=e112]:
+                  - /url: index.php?uniqcode=ENS&menu_no_top=eim
+                  - generic [ref=e113]: Subscribe
+          - listitem [ref=e114]:
+            - link "Project Info" [ref=e115]:
+              - /url: "#"
+              - generic [ref=e116]: Project Info
+            - list [ref=e117]:
+              - listitem [ref=e118]:
+                - link "Customers" [ref=e119]:
+                  - /url: index.php?uniqcode=CUS&menu_no_top=eim
+                  - generic [ref=e120]: Customers
+              - listitem [ref=e121]:
+                - link "Projects" [ref=e122]:
+                  - /url: index.php?uniqcode=PRJ&menu_no_top=eim
+                  - generic [ref=e123]: Projects
+              - listitem [ref=e124]:
+                - link "Project Activities" [ref=e125]:
+                  - /url: index.php?uniqcode=PAC&menu_no_top=eim
+                  - generic [ref=e126]: Project Activities
+          - listitem [ref=e127]:
+            - link "Data Import/Export" [ref=e128]:
+              - /url: "#"
+              - generic [ref=e129]: Data Import/Export
+            - list [ref=e130]:
+              - listitem [ref=e131]:
+                - link "Define Custom Export" [ref=e132]:
+                  - /url: index.php?uniqcode=CEX&menu_no_top=eim
+                  - generic [ref=e133]: Define Custom Export
+              - listitem [ref=e134]:
+                - link "Export" [ref=e135]:
+                  - /url: index.php?uniqcode=CSE&menu_no_top=eim
+                  - generic [ref=e136]: Export
+              - listitem [ref=e137]:
+                - link "Define Custom Import" [ref=e138]:
+                  - /url: index.php?uniqcode=CIM&menu_no_top=eim
+                  - generic [ref=e139]: Define Custom Import
+              - listitem [ref=e140]:
+                - link "Import" [ref=e141]:
+                  - /url: index.php?uniqcode=IMP&menu_no_top=eim
+                  - generic [ref=e142]: Import
+          - listitem [ref=e143]:
+            - link "Custom Fields" [ref=e144]:
+              - /url: index.php?uniqcode=CTM&menu_no_top=eim
+              - generic [ref=e145]: Custom Fields
+      - listitem [ref=e146] [cursor=pointer]:
+        - link "PIM" [ref=e147]:
+          - /url: ./index.php?menu_no_top=hr
+          - generic [ref=e148]: PIM
+        - list [ref=e149]:
+          - listitem [ref=e150]:
+            - link "Employee List" [ref=e151]:
+              - /url: ./lib/controllers/CentralController.php?reqcode=EMP&VIEW=MAIN&sortField=0&sortOrder0=ASC
+              - generic [ref=e152]: Employee List
+          - listitem [ref=e153]:
+            - link "Add Employee" [ref=e154]:
+              - /url: ./lib/controllers/CentralController.php?reqcode=EMP&capturemode=addmode
+              - generic [ref=e155]: Add Employee
+      - listitem [ref=e156] [cursor=pointer]:
+        - link "Leave" [ref=e157]:
+          - /url: ./index.php?menu_no_top=leave
+          - generic [ref=e158]: Leave
+        - list [ref=e159]:
+          - listitem [ref=e160]:
+            - link "Leave Summary" [ref=e161]:
+              - /url: "#"
+              - generic [ref=e162]: Leave Summary
+            - list [ref=e163]:
+              - listitem [ref=e164]:
+                - link "Employee Leave Summary" [ref=e165]:
+                  - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Leave_Select_Employee_Leave_Summary
+                  - generic [ref=e166]: Employee Leave Summary
+          - listitem [ref=e167]:
+            - link "Define Days Off" [ref=e168]:
+              - /url: "#"
+              - generic [ref=e169]: Define Days Off
+            - list [ref=e170]:
+              - listitem [ref=e171]:
+                - link "Days Off" [ref=e172]:
+                  - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Holiday_Weekend_List
+                  - generic [ref=e173]: Days Off
+              - listitem [ref=e174]:
+                - link "Specific Holidays" [ref=e175]:
+                  - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Holiday_Specific_List
+                  - generic [ref=e176]: Specific Holidays
+          - listitem [ref=e177]:
+            - link "Define Leave Types" [ref=e178]:
+              - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Leave_Type_Summary
+              - generic [ref=e179]: Define Leave Types
+          - listitem [ref=e180]:
+            - link "Assign Leave" [ref=e181]:
+              - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Leave_Apply_Admin_view
+              - generic [ref=e182]: Assign Leave
+          - listitem [ref=e183]:
+            - link "Leave List" [ref=e184]:
+              - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Leave_FetchLeaveAdmin&NewQuery=1
+              - generic [ref=e185]: Leave List
+      - listitem [ref=e186] [cursor=pointer]:
+        - link "Time" [ref=e187]:
+          - /url: ./index.php?menu_no_top=time
+          - generic [ref=e188]: Time
+        - list [ref=e189]:
+          - listitem [ref=e190]:
+            - link "Timesheets" [ref=e191]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=View_Select_Employee
+              - generic [ref=e192]: Timesheets
+            - list [ref=e193]:
+              - listitem [ref=e194]:
+                - link "Print Timesheets" [ref=e195]:
+                  - /url: lib/controllers/CentralController.php?timecode=Time&action=Select_Timesheets_View
+                  - generic [ref=e196]: Print Timesheets
+              - listitem [ref=e197]:
+                - link "Employee timesheets" [ref=e198]:
+                  - /url: lib/controllers/CentralController.php?timecode=Time&action=View_Select_Employee
+                  - generic [ref=e199]: Employee timesheets
+          - listitem [ref=e200]:
+            - link "Attendance" [ref=e201]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=Show_Employee_Report
+              - generic [ref=e202]: Attendance
+            - list [ref=e203]:
+              - listitem [ref=e204]:
+                - link "Employee Reports" [ref=e205]:
+                  - /url: lib/controllers/CentralController.php?timecode=Time&action=Show_Employee_Report
+                  - generic [ref=e206]: Employee Reports
+              - listitem [ref=e207]:
+                - link "Configuration" [ref=e208]:
+                  - /url: lib/controllers/CentralController.php?timecode=Time&action=Show_Attendance_Config
+                  - generic [ref=e209]: Configuration
+          - listitem [ref=e210]:
+            - link "Employee Reports" [ref=e211]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=Employee_Report_Define
+              - generic [ref=e212]: Employee Reports
+          - listitem [ref=e213]:
+            - link "Project Reports" [ref=e214]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=Project_Report_Define
+              - generic [ref=e215]: Project Reports
+          - listitem [ref=e216]:
+            - link "Work shifts" [ref=e217]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=View_Work_Shifts
+              - generic [ref=e218]: Work shifts
+      - listitem [ref=e219] [cursor=pointer]:
+        - link "Benefits" [ref=e220]:
+          - /url: ./index.php?menu_no_top=benefits
+          - generic [ref=e221]: Benefits
+        - list [ref=e222]:
+          - listitem [ref=e223]:
+            - link "Health savings plan" [ref=e224]:
+              - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Hsp_Summary&year=2026
+              - generic [ref=e225]: Health savings plan
+            - list [ref=e226]:
+              - listitem [ref=e227]:
+                - link "Define HSP" [ref=e228]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Define_Health_Savings_Plans
+                  - generic [ref=e229]: Define HSP
+              - listitem [ref=e230]:
+                - link "Employee HSP Summary" [ref=e231]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Hsp_Summary&year=2026
+                  - generic [ref=e232]: Employee HSP Summary
+              - listitem [ref=e233]:
+                - link "HSP Payments Due" [ref=e234]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=List_Hsp_Due
+                  - generic [ref=e235]: HSP Payments Due
+              - listitem [ref=e236]:
+                - link "HSP Expenditures" [ref=e237]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Hsp_Expenditures_Select_Year_And_Employee
+                  - generic [ref=e238]: HSP Expenditures
+              - listitem [ref=e239]:
+                - link "HSP Used" [ref=e240]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Hsp_Used_Select_Year&year=2026
+                  - generic [ref=e241]: HSP Used
+          - listitem [ref=e242]:
+            - link "Payroll schedule" [ref=e243]:
+              - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Benefits_Schedule_Select_Year
+              - generic [ref=e244]: Payroll schedule
+            - list [ref=e245]:
+              - listitem [ref=e246]:
+                - link "View Payroll Schedule" [ref=e247]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Benefits_Schedule_Select_Year
+                  - generic [ref=e248]: View Payroll Schedule
+              - listitem [ref=e249]:
+                - link "Add Pay Period" [ref=e250]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=View_Add_Pay_Period
+                  - generic [ref=e251]: Add Pay Period
+      - listitem [ref=e252] [cursor=pointer]:
+        - link "Recruitment" [ref=e253]:
+          - /url: ./index.php?menu_no_top=recruit
+          - generic [ref=e254]: Recruitment
+        - list [ref=e255]:
+          - listitem [ref=e256]:
+            - link "Job Vacancies" [ref=e257]:
+              - /url: lib/controllers/CentralController.php?recruitcode=Vacancy&action=List
+              - generic [ref=e258]: Job Vacancies
+          - listitem [ref=e259]:
+            - link "Applicants" [ref=e260]:
+              - /url: lib/controllers/CentralController.php?recruitcode=Application&action=List
+              - generic [ref=e261]: Applicants
+      - listitem [ref=e262] [cursor=pointer]:
+        - link "Performance" [ref=e263]:
+          - /url: index.php?uniqcode=KPI&menu_no_top=eim&uri=./symfony/web/index.php/performance/viewReview/mode/new
+          - generic [ref=e264]: Performance
+        - list [ref=e265]:
+          - listitem [ref=e266]:
+            - link "KPI List" [ref=e267]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/listDefineKpi
+              - generic [ref=e268]: KPI List
+          - listitem [ref=e269]:
+            - link "Add KPI" [ref=e270]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/saveKpi
+              - generic [ref=e271]: Add KPI
+          - listitem [ref=e272]:
+            - link "Copy KPI" [ref=e273]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/copyKpi
+              - generic [ref=e274]: Copy KPI
+          - listitem [ref=e275]:
+            - link "Add Review" [ref=e276]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/saveReview
+              - generic [ref=e277]: Add Review
+          - listitem [ref=e278]:
+            - link "Reviews" [ref=e279]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/viewReview/mode/new
+              - generic [ref=e280]: Reviews
+      - listitem [ref=e281] [cursor=pointer]:
+        - link "Reports" [ref=e282]:
+          - /url: ./index.php?menu_no_top=rep
+          - generic [ref=e283]: Reports
+        - list [ref=e284]:
+          - listitem [ref=e285]:
+            - link "View Reports" [ref=e286]:
+              - /url: index.php?repcode=EMPVIEW&menu_no_top=rep
+              - generic [ref=e287]: View Reports
+          - listitem [ref=e288]:
+            - link "Define Reports" [ref=e289]:
+              - /url: index.php?repcode=EMPDEF&menu_no_top=rep
+              - generic [ref=e290]: Define Reports
+      - listitem [ref=e291] [cursor=pointer]:
+        - link "Bug Tracker" [ref=e292]:
+          - /url: ./index.php?menu_no_top=bug
+          - generic [ref=e293]: Bug Tracker
+      - listitem [ref=e294] [cursor=pointer]:
+        - link "Help" [ref=e295]:
+          - /url: "#"
+          - generic [ref=e296]: Help
+        - list [ref=e297]:
+          - listitem [ref=e298]:
+            - link "Help Contents" [ref=e299]:
+              - /url: help.php
+              - generic [ref=e300]: Help Contents
+          - listitem [ref=e301]:
+            - link "Support" [ref=e302]:
+              - /url: http://www.orangehrm.com/subscribe-support.shtml
+              - generic [ref=e303]: Support
+          - listitem [ref=e304]:
+            - link "Forum" [ref=e305]:
+              - /url: http://www.orangehrm.com/forum/
+              - generic [ref=e306]: Forum
+          - listitem [ref=e307]:
+            - link "Blog" [ref=e308]:
+              - /url: http://www.orangehrm.com/blog/
+              - generic [ref=e309]: Blog
+  - iframe [active] [ref=e311]:
+    - generic [ref=f1e8]:
+      - heading "Employee Information" [level=2] [ref=f1e10]
+      - generic [ref=f1e11]:
+        - generic [ref=f1e12]: "Search By:"
+        - combobox "Search By:" [ref=f1e13]:
+          - option "-Select-"
+          - option "Emp. ID" [selected]
+          - option "Emp. First Name"
+          - option "Emp. Last Name"
+          - option "Emp. Middle Name"
+          - option "Job Title"
+          - option "Employment status"
+          - option "Sub-Division"
+          - option "Supervisor"
+        - generic [ref=f1e14]: "Search For:"
+        - textbox "Search For:" [ref=f1e15]: "5102"
+        - button "Search" [active] [ref=f1e16]
+        - button "Reset" [ref=f1e17]
+      - generic [ref=f1e18]:
+        - generic [ref=f1e19]:
+          - button "Add" [ref=f1e20]
+          - button "Delete" [ref=f1e21]
+        - generic [ref=f1e22]:
+          - text: First Previous 1
+          - link "2" [ref=f1e23] [cursor=pointer]:
+            - /url: javascript:chgPage(2);
+          - link "3" [ref=f1e24] [cursor=pointer]:
+            - /url: javascript:chgPage(3);
+          - link "4" [ref=f1e25] [cursor=pointer]:
+            - /url: javascript:chgPage(4);
+          - link "5" [ref=f1e26] [cursor=pointer]:
+            - /url: javascript:chgPage(5);
+          - link "6" [ref=f1e27] [cursor=pointer]:
+            - /url: javascript:chgPage(6);
+          - link "Next" [ref=f1e28] [cursor=pointer]:
+            - /url: javascript:nextPage();
+          - link "Last" [ref=f1e29] [cursor=pointer]:
+            - /url: javascript:chgPage(31);
+      - table [ref=f1e30]:
+        - rowgroup [ref=f1e31]:
+          - row "Employee Id Employee Name Job Title Employment status Sub-Division Supervisor" [ref=f1e32]:
+            - cell [ref=f1e33]:
+              - checkbox [ref=f1e34]
+            - cell "Employee Id" [ref=f1e35]:
+              - link "Employee Id" [ref=f1e36] [cursor=pointer]:
+                - /url: "#"
+            - cell "Employee Name" [ref=f1e37]:
+              - link "Employee Name" [ref=f1e38] [cursor=pointer]:
+                - /url: "#"
+            - cell "Job Title" [ref=f1e39]:
+              - link "Job Title" [ref=f1e40] [cursor=pointer]:
+                - /url: "#"
+            - cell "Employment status" [ref=f1e41]:
+              - link "Employment status" [ref=f1e42] [cursor=pointer]:
+                - /url: "#"
+            - cell "Sub-Division" [ref=f1e43]:
+              - link "Sub-Division" [ref=f1e44] [cursor=pointer]:
+                - /url: "#"
+            - cell "Supervisor" [ref=f1e45]:
+              - link "Supervisor" [ref=f1e46] [cursor=pointer]:
+                - /url: "#"
+        - rowgroup [ref=f1e47]:
+          - row "0208 chandana arava - - - -" [ref=f1e48]:
+            - cell [ref=f1e49]:
+              - checkbox [ref=f1e50]
+            - cell "0208" [ref=f1e51]
+            - cell "chandana arava" [ref=f1e52]:
+              - link "chandana arava" [ref=f1e53] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=5101&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e54]
+            - cell "-" [ref=f1e55]
+            - cell "-" [ref=f1e56]
+            - cell "-" [ref=f1e57]
+          - row "3387 Babu Sj Raja - - - -" [ref=f1e58]:
+            - cell [ref=f1e59]:
+              - checkbox [ref=f1e60]
+            - cell "3387" [ref=f1e61]
+            - cell "Babu Sj Raja" [ref=f1e62]:
+              - link "Babu Sj Raja" [ref=f1e63] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3387&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e64]
+            - cell "-" [ref=f1e65]
+            - cell "-" [ref=f1e66]
+            - cell "-" [ref=f1e67]
+          - row "3388 sureshit Academy - - - -" [ref=f1e68]:
+            - cell [ref=f1e69]:
+              - checkbox [ref=f1e70]
+            - cell "3388" [ref=f1e71]
+            - cell "sureshit Academy" [ref=f1e72]:
+              - link "sureshit Academy" [ref=f1e73] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3388&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e74]
+            - cell "-" [ref=f1e75]
+            - cell "-" [ref=f1e76]
+            - cell "-" [ref=f1e77]
+          - row "3389 sureshit Academy - - - -" [ref=f1e78]:
+            - cell [ref=f1e79]:
+              - checkbox [ref=f1e80]
+            - cell "3389" [ref=f1e81]
+            - cell "sureshit Academy" [ref=f1e82]:
+              - link "sureshit Academy" [ref=f1e83] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3389&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e84]
+            - cell "-" [ref=f1e85]
+            - cell "-" [ref=f1e86]
+            - cell "-" [ref=f1e87]
+          - row "3390 sureshit Academy - - - -" [ref=f1e88]:
+            - cell [ref=f1e89]:
+              - checkbox [ref=f1e90]
+            - cell "3390" [ref=f1e91]
+            - cell "sureshit Academy" [ref=f1e92]:
+              - link "sureshit Academy" [ref=f1e93] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3390&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e94]
+            - cell "-" [ref=f1e95]
+            - cell "-" [ref=f1e96]
+            - cell "-" [ref=f1e97]
+          - row "3391 sureshit academy - - - -" [ref=f1e98]:
+            - cell [ref=f1e99]:
+              - checkbox [ref=f1e100]
+            - cell "3391" [ref=f1e101]
+            - cell "sureshit academy" [ref=f1e102]:
+              - link "sureshit academy" [ref=f1e103] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3391&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e104]
+            - cell "-" [ref=f1e105]
+            - cell "-" [ref=f1e106]
+            - cell "-" [ref=f1e107]
+          - row "3392 sureshit academy - - - -" [ref=f1e108]:
+            - cell [ref=f1e109]:
+              - checkbox [ref=f1e110]
+            - cell "3392" [ref=f1e111]
+            - cell "sureshit academy" [ref=f1e112]:
+              - link "sureshit academy" [ref=f1e113] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3392&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e114]
+            - cell "-" [ref=f1e115]
+            - cell "-" [ref=f1e116]
+            - cell "-" [ref=f1e117]
+          - row "3394 lokesh Humane - - - -" [ref=f1e118]:
+            - cell [ref=f1e119]:
+              - checkbox [ref=f1e120]
+            - cell "3394" [ref=f1e121]
+            - cell "lokesh Humane" [ref=f1e122]:
+              - link "lokesh Humane" [ref=f1e123] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3394&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e124]
+            - cell "-" [ref=f1e125]
+            - cell "-" [ref=f1e126]
+            - cell "-" [ref=f1e127]
+          - row "3397 lokesh Humane - - - -" [ref=f1e128]:
+            - cell [ref=f1e129]:
+              - checkbox [ref=f1e130]
+            - cell "3397" [ref=f1e131]
+            - cell "lokesh Humane" [ref=f1e132]:
+              - link "lokesh Humane" [ref=f1e133] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3397&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e134]
+            - cell "-" [ref=f1e135]
+            - cell "-" [ref=f1e136]
+            - cell "-" [ref=f1e137]
+          - row "3398 lokesh Humane - - - -" [ref=f1e138]:
+            - cell [ref=f1e139]:
+              - checkbox [ref=f1e140]
+            - cell "3398" [ref=f1e141]
+            - cell "lokesh Humane" [ref=f1e142]:
+              - link "lokesh Humane" [ref=f1e143] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3398&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e144]
+            - cell "-" [ref=f1e145]
+            - cell "-" [ref=f1e146]
+            - cell "-" [ref=f1e147]
+          - row "3399 sureshit sureshit - - - -" [ref=f1e148]:
+            - cell [ref=f1e149]:
+              - checkbox [ref=f1e150]
+            - cell "3399" [ref=f1e151]
+            - cell "sureshit sureshit" [ref=f1e152]:
+              - link "sureshit sureshit" [ref=f1e153] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3399&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e154]
+            - cell "-" [ref=f1e155]
+            - cell "-" [ref=f1e156]
+            - cell "-" [ref=f1e157]
+          - row "3400 sureshit academy - - - -" [ref=f1e158]:
+            - cell [ref=f1e159]:
+              - checkbox [ref=f1e160]
+            - cell "3400" [ref=f1e161]
+            - cell "sureshit academy" [ref=f1e162]:
+              - link "sureshit academy" [ref=f1e163] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3400&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e164]
+            - cell "-" [ref=f1e165]
+            - cell "-" [ref=f1e166]
+            - cell "-" [ref=f1e167]
+          - row "3401 academy sureshit - - - -" [ref=f1e168]:
+            - cell [ref=f1e169]:
+              - checkbox [ref=f1e170]
+            - cell "3401" [ref=f1e171]
+            - cell "academy sureshit" [ref=f1e172]:
+              - link "academy sureshit" [ref=f1e173] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3401&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e174]
+            - cell "-" [ref=f1e175]
+            - cell "-" [ref=f1e176]
+            - cell "-" [ref=f1e177]
+          - row "3402 academy sureshit - - - -" [ref=f1e178]:
+            - cell [ref=f1e179]:
+              - checkbox [ref=f1e180]
+            - cell "3402" [ref=f1e181]
+            - cell "academy sureshit" [ref=f1e182]:
+              - link "academy sureshit" [ref=f1e183] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3402&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e184]
+            - cell "-" [ref=f1e185]
+            - cell "-" [ref=f1e186]
+            - cell "-" [ref=f1e187]
+          - row "3403 selenium sureshit - - - -" [ref=f1e188]:
+            - cell [ref=f1e189]:
+              - checkbox [ref=f1e190]
+            - cell "3403" [ref=f1e191]
+            - cell "selenium sureshit" [ref=f1e192]:
+              - link "selenium sureshit" [ref=f1e193] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3403&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e194]
+            - cell "-" [ref=f1e195]
+            - cell "-" [ref=f1e196]
+            - cell "-" [ref=f1e197]
+          - row "3404 TRY TRY - - - -" [ref=f1e198]:
+            - cell [ref=f1e199]:
+              - checkbox [ref=f1e200]
+            - cell "3404" [ref=f1e201]
+            - cell "TRY TRY" [ref=f1e202]:
+              - link "TRY TRY" [ref=f1e203] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3404&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e204]
+            - cell "-" [ref=f1e205]
+            - cell "-" [ref=f1e206]
+            - cell "-" [ref=f1e207]
+          - row "3405 ji lk hii - - - -" [ref=f1e208]:
+            - cell [ref=f1e209]:
+              - checkbox [ref=f1e210]
+            - cell "3405" [ref=f1e211]
+            - cell "ji lk hii" [ref=f1e212]:
+              - link "ji lk hii" [ref=f1e213] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3405&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e214]
+            - cell "-" [ref=f1e215]
+            - cell "-" [ref=f1e216]
+            - cell "-" [ref=f1e217]
+          - row "3406 nba dhba anandkjk - - - -" [ref=f1e218]:
+            - cell [ref=f1e219]:
+              - checkbox [ref=f1e220]
+            - cell "3406" [ref=f1e221]
+            - cell "nba dhba anandkjk" [ref=f1e222]:
+              - link "nba dhba anandkjk" [ref=f1e223] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3406&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e224]
+            - cell "-" [ref=f1e225]
+            - cell "-" [ref=f1e226]
+            - cell "-" [ref=f1e227]
+          - row "3407 sureshit sureshit - - - -" [ref=f1e228]:
+            - cell [ref=f1e229]:
+              - checkbox [ref=f1e230]
+            - cell "3407" [ref=f1e231]
+            - cell "sureshit sureshit" [ref=f1e232]:
+              - link "sureshit sureshit" [ref=f1e233] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3407&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e234]
+            - cell "-" [ref=f1e235]
+            - cell "-" [ref=f1e236]
+            - cell "-" [ref=f1e237]
+          - row "3408 sureshit academy - - - -" [ref=f1e238]:
+            - cell [ref=f1e239]:
+              - checkbox [ref=f1e240]
+            - cell "3408" [ref=f1e241]
+            - cell "sureshit academy" [ref=f1e242]:
+              - link "sureshit academy" [ref=f1e243] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3408&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e244]
+            - cell "-" [ref=f1e245]
+            - cell "-" [ref=f1e246]
+            - cell "-" [ref=f1e247]
+          - row "3409 sureshit sureshit - - - -" [ref=f1e248]:
+            - cell [ref=f1e249]:
+              - checkbox [ref=f1e250]
+            - cell "3409" [ref=f1e251]
+            - cell "sureshit sureshit" [ref=f1e252]:
+              - link "sureshit sureshit" [ref=f1e253] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3409&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e254]
+            - cell "-" [ref=f1e255]
+            - cell "-" [ref=f1e256]
+            - cell "-" [ref=f1e257]
+          - row "3410 sureshit sureshit - - - -" [ref=f1e258]:
+            - cell [ref=f1e259]:
+              - checkbox [ref=f1e260]
+            - cell "3410" [ref=f1e261]
+            - cell "sureshit sureshit" [ref=f1e262]:
+              - link "sureshit sureshit" [ref=f1e263] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3410&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e264]
+            - cell "-" [ref=f1e265]
+            - cell "-" [ref=f1e266]
+            - cell "-" [ref=f1e267]
+          - row "3412 academy sureshit - - - -" [ref=f1e268]:
+            - cell [ref=f1e269]:
+              - checkbox [ref=f1e270]
+            - cell "3412" [ref=f1e271]
+            - cell "academy sureshit" [ref=f1e272]:
+              - link "academy sureshit" [ref=f1e273] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3412&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e274]
+            - cell "-" [ref=f1e275]
+            - cell "-" [ref=f1e276]
+            - cell "-" [ref=f1e277]
+          - row "3413 selenium sureshit - - - -" [ref=f1e278]:
+            - cell [ref=f1e279]:
+              - checkbox [ref=f1e280]
+            - cell "3413" [ref=f1e281]
+            - cell "selenium sureshit" [ref=f1e282]:
+              - link "selenium sureshit" [ref=f1e283] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3413&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e284]
+            - cell "-" [ref=f1e285]
+            - cell "-" [ref=f1e286]
+            - cell "-" [ref=f1e287]
+          - row "3414 jaya reddy - - - -" [ref=f1e288]:
+            - cell [ref=f1e289]:
+              - checkbox [ref=f1e290]
+            - cell "3414" [ref=f1e291]
+            - cell "jaya reddy" [ref=f1e292]:
+              - link "jaya reddy" [ref=f1e293] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3414&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e294]
+            - cell "-" [ref=f1e295]
+            - cell "-" [ref=f1e296]
+            - cell "-" [ref=f1e297]
+          - row "3415 Rahul Savale - - - -" [ref=f1e298]:
+            - cell [ref=f1e299]:
+              - checkbox [ref=f1e300]
+            - cell "3415" [ref=f1e301]
+            - cell "Rahul Savale" [ref=f1e302]:
+              - link "Rahul Savale" [ref=f1e303] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3415&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e304]
+            - cell "-" [ref=f1e305]
+            - cell "-" [ref=f1e306]
+            - cell "-" [ref=f1e307]
+          - row "3416 Suresh selenium - - - -" [ref=f1e308]:
+            - cell [ref=f1e309]:
+              - checkbox [ref=f1e310]
+            - cell "3416" [ref=f1e311]
+            - cell "Suresh selenium" [ref=f1e312]:
+              - link "Suresh selenium" [ref=f1e313] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3416&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e314]
+            - cell "-" [ref=f1e315]
+            - cell "-" [ref=f1e316]
+            - cell "-" [ref=f1e317]
+          - row "3417 selenium suresh - - - -" [ref=f1e318]:
+            - cell [ref=f1e319]:
+              - checkbox [ref=f1e320]
+            - cell "3417" [ref=f1e321]
+            - cell "selenium suresh" [ref=f1e322]:
+              - link "selenium suresh" [ref=f1e323] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3417&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e324]
+            - cell "-" [ref=f1e325]
+            - cell "-" [ref=f1e326]
+            - cell "-" [ref=f1e327]
+          - row "3418 sureshit academy - - - -" [ref=f1e328]:
+            - cell [ref=f1e329]:
+              - checkbox [ref=f1e330]
+            - cell "3418" [ref=f1e331]
+            - cell "sureshit academy" [ref=f1e332]:
+              - link "sureshit academy" [ref=f1e333] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3418&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e334]
+            - cell "-" [ref=f1e335]
+            - cell "-" [ref=f1e336]
+            - cell "-" [ref=f1e337]
+          - row "3419 lokesh humane - - - -" [ref=f1e338]:
+            - cell [ref=f1e339]:
+              - checkbox [ref=f1e340]
+            - cell "3419" [ref=f1e341]
+            - cell "lokesh humane" [ref=f1e342]:
+              - link "lokesh humane" [ref=f1e343] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3419&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e344]
+            - cell "-" [ref=f1e345]
+            - cell "-" [ref=f1e346]
+            - cell "-" [ref=f1e347]
+          - row "3420 academy sureshit - - - -" [ref=f1e348]:
+            - cell [ref=f1e349]:
+              - checkbox [ref=f1e350]
+            - cell "3420" [ref=f1e351]
+            - cell "academy sureshit" [ref=f1e352]:
+              - link "academy sureshit" [ref=f1e353] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3420&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e354]
+            - cell "-" [ref=f1e355]
+            - cell "-" [ref=f1e356]
+            - cell "-" [ref=f1e357]
+          - row "3421 ji lk hii - - - -" [ref=f1e358]:
+            - cell [ref=f1e359]:
+              - checkbox [ref=f1e360]
+            - cell "3421" [ref=f1e361]
+            - cell "ji lk hii" [ref=f1e362]:
+              - link "ji lk hii" [ref=f1e363] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3421&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e364]
+            - cell "-" [ref=f1e365]
+            - cell "-" [ref=f1e366]
+            - cell "-" [ref=f1e367]
+          - row "3422 selenium sureshit - - - -" [ref=f1e368]:
+            - cell [ref=f1e369]:
+              - checkbox [ref=f1e370]
+            - cell "3422" [ref=f1e371]
+            - cell "selenium sureshit" [ref=f1e372]:
+              - link "selenium sureshit" [ref=f1e373] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3422&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e374]
+            - cell "-" [ref=f1e375]
+            - cell "-" [ref=f1e376]
+            - cell "-" [ref=f1e377]
+          - row "3423 selenium suresh - - - -" [ref=f1e378]:
+            - cell [ref=f1e379]:
+              - checkbox [ref=f1e380]
+            - cell "3423" [ref=f1e381]
+            - cell "selenium suresh" [ref=f1e382]:
+              - link "selenium suresh" [ref=f1e383] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3423&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e384]
+            - cell "-" [ref=f1e385]
+            - cell "-" [ref=f1e386]
+            - cell "-" [ref=f1e387]
+          - row "3424 sureshit Academy - - - -" [ref=f1e388]:
+            - cell [ref=f1e389]:
+              - checkbox [ref=f1e390]
+            - cell "3424" [ref=f1e391]
+            - cell "sureshit Academy" [ref=f1e392]:
+              - link "sureshit Academy" [ref=f1e393] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3424&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e394]
+            - cell "-" [ref=f1e395]
+            - cell "-" [ref=f1e396]
+            - cell "-" [ref=f1e397]
+          - row "3425 sureshit academy - - - -" [ref=f1e398]:
+            - cell [ref=f1e399]:
+              - checkbox [ref=f1e400]
+            - cell "3425" [ref=f1e401]
+            - cell "sureshit academy" [ref=f1e402]:
+              - link "sureshit academy" [ref=f1e403] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3425&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e404]
+            - cell "-" [ref=f1e405]
+            - cell "-" [ref=f1e406]
+            - cell "-" [ref=f1e407]
+          - row "3426 academy sureshit - - - -" [ref=f1e408]:
+            - cell [ref=f1e409]:
+              - checkbox [ref=f1e410]
+            - cell "3426" [ref=f1e411]
+            - cell "academy sureshit" [ref=f1e412]:
+              - link "academy sureshit" [ref=f1e413] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3426&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e414]
+            - cell "-" [ref=f1e415]
+            - cell "-" [ref=f1e416]
+            - cell "-" [ref=f1e417]
+          - row "3427 selenium sureshit - - - -" [ref=f1e418]:
+            - cell [ref=f1e419]:
+              - checkbox [ref=f1e420]
+            - cell "3427" [ref=f1e421]
+            - cell "selenium sureshit" [ref=f1e422]:
+              - link "selenium sureshit" [ref=f1e423] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3427&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e424]
+            - cell "-" [ref=f1e425]
+            - cell "-" [ref=f1e426]
+            - cell "-" [ref=f1e427]
+          - row "3428 Babu Raja - - - -" [ref=f1e428]:
+            - cell [ref=f1e429]:
+              - checkbox [ref=f1e430]
+            - cell "3428" [ref=f1e431]
+            - cell "Babu Raja" [ref=f1e432]:
+              - link "Babu Raja" [ref=f1e433] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3428&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e434]
+            - cell "-" [ref=f1e435]
+            - cell "-" [ref=f1e436]
+            - cell "-" [ref=f1e437]
+          - row "3429 a a - - - -" [ref=f1e438]:
+            - cell [ref=f1e439]:
+              - checkbox [ref=f1e440]
+            - cell "3429" [ref=f1e441]
+            - cell "a a" [ref=f1e442]:
+              - link "a a" [ref=f1e443] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3429&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e444]
+            - cell "-" [ref=f1e445]
+            - cell "-" [ref=f1e446]
+            - cell "-" [ref=f1e447]
+          - row "3431 Anand kalyan - - - -" [ref=f1e448]:
+            - cell [ref=f1e449]:
+              - checkbox [ref=f1e450]
+            - cell "3431" [ref=f1e451]
+            - cell "Anand kalyan" [ref=f1e452]:
+              - link "Anand kalyan" [ref=f1e453] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3431&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e454]
+            - cell "-" [ref=f1e455]
+            - cell "-" [ref=f1e456]
+            - cell "-" [ref=f1e457]
+          - row "3434 Anand kalyan - - - -" [ref=f1e458]:
+            - cell [ref=f1e459]:
+              - checkbox [ref=f1e460]
+            - cell "3434" [ref=f1e461]
+            - cell "Anand kalyan" [ref=f1e462]:
+              - link "Anand kalyan" [ref=f1e463] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3434&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e464]
+            - cell "-" [ref=f1e465]
+            - cell "-" [ref=f1e466]
+            - cell "-" [ref=f1e467]
+          - row "3436 Anand kalyan - - - -" [ref=f1e468]:
+            - cell [ref=f1e469]:
+              - checkbox [ref=f1e470]
+            - cell "3436" [ref=f1e471]
+            - cell "Anand kalyan" [ref=f1e472]:
+              - link "Anand kalyan" [ref=f1e473] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3436&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e474]
+            - cell "-" [ref=f1e475]
+            - cell "-" [ref=f1e476]
+            - cell "-" [ref=f1e477]
+          - row "3437 academy sureshit - - - -" [ref=f1e478]:
+            - cell [ref=f1e479]:
+              - checkbox [ref=f1e480]
+            - cell "3437" [ref=f1e481]
+            - cell "academy sureshit" [ref=f1e482]:
+              - link "academy sureshit" [ref=f1e483] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3437&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e484]
+            - cell "-" [ref=f1e485]
+            - cell "-" [ref=f1e486]
+            - cell "-" [ref=f1e487]
+          - row "3438 reddy jaya - - - -" [ref=f1e488]:
+            - cell [ref=f1e489]:
+              - checkbox [ref=f1e490]
+            - cell "3438" [ref=f1e491]
+            - cell "reddy jaya" [ref=f1e492]:
+              - link "reddy jaya" [ref=f1e493] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3438&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e494]
+            - cell "-" [ref=f1e495]
+            - cell "-" [ref=f1e496]
+            - cell "-" [ref=f1e497]
+          - row "3440 jaya reddy - - - -" [ref=f1e498]:
+            - cell [ref=f1e499]:
+              - checkbox [ref=f1e500]
+            - cell "3440" [ref=f1e501]
+            - cell "jaya reddy" [ref=f1e502]:
+              - link "jaya reddy" [ref=f1e503] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3440&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e504]
+            - cell "-" [ref=f1e505]
+            - cell "-" [ref=f1e506]
+            - cell "-" [ref=f1e507]
+          - row "3441 jaya bavanasi reddy - - - -" [ref=f1e508]:
+            - cell [ref=f1e509]:
+              - checkbox [ref=f1e510]
+            - cell "3441" [ref=f1e511]
+            - cell "jaya bavanasi reddy" [ref=f1e512]:
+              - link "jaya bavanasi reddy" [ref=f1e513] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3441&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e514]
+            - cell "-" [ref=f1e515]
+            - cell "-" [ref=f1e516]
+            - cell "-" [ref=f1e517]
+          - row "3442 jaya reddy - - - -" [ref=f1e518]:
+            - cell [ref=f1e519]:
+              - checkbox [ref=f1e520]
+            - cell "3442" [ref=f1e521]
+            - cell "jaya reddy" [ref=f1e522]:
+              - link "jaya reddy" [ref=f1e523] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3442&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e524]
+            - cell "-" [ref=f1e525]
+            - cell "-" [ref=f1e526]
+            - cell "-" [ref=f1e527]
+          - row "3443 lokesh Humane - - - -" [ref=f1e528]:
+            - cell [ref=f1e529]:
+              - checkbox [ref=f1e530]
+            - cell "3443" [ref=f1e531]
+            - cell "lokesh Humane" [ref=f1e532]:
+              - link "lokesh Humane" [ref=f1e533] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3443&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e534]
+            - cell "-" [ref=f1e535]
+            - cell "-" [ref=f1e536]
+            - cell "-" [ref=f1e537]
+          - row "3444 academy sureshit - - - -" [ref=f1e538]:
+            - cell [ref=f1e539]:
+              - checkbox [ref=f1e540]
+            - cell "3444" [ref=f1e541]
+            - cell "academy sureshit" [ref=f1e542]:
+              - link "academy sureshit" [ref=f1e543] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=3444&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f1e544]
+            - cell "-" [ref=f1e545]
+            - cell "-" [ref=f1e546]
+            - cell "-" [ref=f1e547]
+  - link "SureshIT" [ref=e313] [cursor=pointer]:
+    - /url: "#"
+```
+
+# Test source
+
+```ts
+  1  | import { global } from "./Global";
+  2  | import {expect} from "@playwright/test";
+  3  | 
+  4  | export class general extends global{
+  5  | /*******Funcitons or Reusable components**********/
+  6  | /*******Come up with User Defined methods******/
+  7  | /**********login*******/
+  8  | 
+  9  | async openApplication()
+  10 | {
+  11 |     await this.page.goto(this.url);
+  12 |     console.log("Application is opened");
+  13 | }
+  14 | 
+  15 | async login()
+  16 | {
+  17 |     await this.page.locator(this.textbox_loginname).fill(this.username);
+  18 |     await this.page.locator(this.textbox_password).fill(this.password);
+  19 |     await this.page.locator(this.button_login).click();
+  20 |     console.log("Application is logged in");
+  21 | }
+  22 | 
+  23 | async logout()
+  24 | {
+  25 |     await this.page.locator(this.link_logout).click();
+  26 | }
+  27 | 
+  28 | async addNewEmployee()
+  29 | {
+  30 |     await this.page.locator(this.dropdown_PIM).hover();
+  31 |     await this.page.locator(this.list_EmployeeList).click();
+  32 |     const frame=this.page.frameLocator(this.frameContainer);
+  33 |     await frame.locator(this.button_add).click();
+  34 |     const EmpCode= await frame.locator(this.textbox_code).inputValue();
+  35 |     console.log("Employee ID is " +EmpCode.trim());
+  36 |     await frame.locator(this.textbox_firstname).fill(this.firstname);   
+  37 |     await frame.locator(this.textbox_lastname).fill(this.lastname);
+  38 |     await frame.locator(this.button_save).click();
+  39 |     console.log("New Employee added");
+  40 | 
+  41 | }
+  42 | 
+  43 | async editNewEmployee()
+  44 | {
+  45 |     await this.page.locator(this.dropdown_PIM).hover();
+  46 |     await this.page.locator(this.list_EmployeeList).click();
+  47 |     const frame=this.page.frameLocator(this.frameContainer);
+  48 |     await frame.locator(this.button_add).click();
+  49 |     const EmpCode= await frame.locator(this.textbox_code).inputValue();
+  50 |     console.log("Employee ID is " +EmpCode.trim());
+  51 |     await frame.locator(this.textbox_firstname).fill(this.firstname);   
+  52 |     await frame.locator(this.textbox_lastname).fill(this.lastname);
+  53 |     await frame.locator(this.button_save).click();
+  54 |     await this.page.locator(this.dropdown_PIM).hover();
+  55 |     await this.page.locator(this.list_EmployeeList).click();
+  56 |     await frame.locator(this.select_emp_id).selectOption(this.empIdOption);
+  57 |     await frame.locator(this.textbox_searchfor).fill(EmpCode);
+  58 |     await frame.locator(this.button_search).click();
+> 59 |     await frame.locator(this.link_empname).click();
+     |                                            ^ Error: locator.click: Error: strict mode violation: locator('//tr[@class=\'odd\']//a[@target=\'_self\']') resolved to 25 elements:
+  60 |     await this.page.locator(this.button_edit).click();
+  61 |     await this.page.locator(this.testbox_nickname).fill(this.nickname);
+  62 |     await this.page.locator(this.button_saveedit).click();
+  63 |     await expect(this.page.locator("//input[@name='txtEmpNickName']")).toHaveText(this.nickname);
+  64 | }
+  65 | 
+  66 | 
+  67 | };
+```

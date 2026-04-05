@@ -1,0 +1,3 @@
+Application is opened
+Application is logged in
+new Employee added

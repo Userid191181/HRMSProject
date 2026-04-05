@@ -1,0 +1,2 @@
+Application is opened
+Application is logged in

@@ -1,0 +1,6 @@
+Application is opened
+Application is logged in
+Employee ID is 5192
+New Employee added
+Employee ID is 5193
+Employee nickname updated successfully
